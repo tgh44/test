@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Multi-Tab Uploader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Excel Multi-Tab Uploader</h1>
+            <p>Upload an Excel file with multiple tabs to extract and process data</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p class="upload-text">Click to upload or drag and drop</p>
+                <p class="upload-subtext">Excel files (.xlsx, .xls) only</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
+            </div>
+            <button id="uploadBtn" class="btn btn-primary" disabled>Upload & Parse</button>
+        </div>
+
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Processing Excel file...</p>
+        </div>
+
+        <div id="resultsSection" class="results-section hidden">
+            <div class="file-info">
+                <h2>File Information</h2>
+                <div id="fileInfo"></div>
+            </div>
+
+            <div class="tabs-section">
+                <h2>Excel Sheets</h2>
+                <div id="tabButtons" class="tab-buttons"></div>
+            </div>
+
+            <div class="data-section">
+                <div class="data-header">
+                    <h2 id="currentSheetName">Data Preview</h2>
+                    <div class="data-stats" id="dataStats"></div>
+                </div>
+                <div class="table-container">
+                    <table id="dataTable"></table>
+                </div>
+            </div>
+
+            <div class="extraction-placeholder">
+                <h3>Data Extraction Rules</h3>
+                <p>This section will be populated with your specific extraction rules once you provide them.</p>
+                <div class="placeholder-content">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <p>Awaiting extraction specifications...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

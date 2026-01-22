@@ -20,15 +20,24 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 
 ## Project Overview
 
-**Status:** This is a new repository. Update this section once the project is initialized.
+**Status:** Active Development - Core functionality implemented, awaiting data extraction specifications.
 
-**Project Type:** TBD (web application, library, CLI tool, API, etc.)
+**Project Type:** Web Application
 
-**Technology Stack:** TBD
+**Technology Stack:**
+- Backend: Node.js with Express
+- Frontend: Vanilla JavaScript, HTML5, CSS3
+- Excel Parsing: xlsx (SheetJS)
+- File Upload: Multer 2.x
 
-**Purpose:** TBD
+**Purpose:** Web-based Excel file processor that can upload Excel files with multiple tabs, parse all sheets, and extract/process data based on custom rules.
 
-**Key Dependencies:** TBD
+**Key Dependencies:**
+- express: ^4.18.2 (Web server framework)
+- multer: ^2.0.2 (File upload handling)
+- xlsx: ^0.18.5 (Excel file parsing)
+- cors: ^2.8.5 (Cross-origin resource sharing)
+- nodemon: ^3.0.1 (Development hot-reload)
 
 ---
 
@@ -37,32 +46,23 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 ```
 /home/user/test/
 ├── .git/                    # Git repository metadata
+├── public/                  # Frontend static files
+│   ├── index.html          # Main web interface
+│   ├── styles.css          # Application styling
+│   └── app.js              # Frontend JavaScript logic
+├── uploads/                 # Temporary file storage (gitignored, auto-created)
+├── node_modules/            # Dependencies (gitignored)
+├── .gitignore              # Git ignore rules
+├── package.json            # Project metadata and dependencies
+├── server.js               # Express server and API endpoints
+├── README.md               # Project documentation
 └── CLAUDE.md               # This file - AI assistant guide
 ```
 
-**Update this section as the project structure develops.**
-
-### Expected Directory Structure (Template)
-
-```
-project-root/
-├── src/                    # Source code
-│   ├── components/        # Reusable components
-│   ├── utils/             # Utility functions
-│   ├── services/          # Business logic and API services
-│   └── index.js           # Entry point
-├── tests/                 # Test files
-├── docs/                  # Documentation
-├── scripts/               # Build and automation scripts
-├── config/                # Configuration files
-├── public/                # Static assets (if web project)
-├── dist/                  # Build output (gitignored)
-├── node_modules/          # Dependencies (gitignored)
-├── .gitignore            # Git ignore rules
-├── package.json          # Project metadata and dependencies
-├── README.md             # Project documentation
-└── CLAUDE.md             # This file
-```
+**Key Directories:**
+- `public/`: Contains all frontend files served to the browser
+- `uploads/`: Temporary storage for uploaded Excel files (automatically cleaned after processing)
+- `node_modules/`: NPM dependencies (not committed to git)
 
 ---
 
@@ -72,27 +72,26 @@ project-root/
 
 1. **Clone the repository:**
    ```bash
-   git clone <repository-url>
+   git clone http://local_proxy@127.0.0.1:31367/git/tgh44/test
    cd test
    ```
 
 2. **Install dependencies:**
    ```bash
-   # Update based on package manager used
    npm install
-   # or
-   yarn install
-   # or
-   pnpm install
    ```
 
-3. **Verify setup:**
+3. **Start the application:**
    ```bash
-   # Run tests to ensure everything works
-   npm test
-   # Start development server (if applicable)
+   # Development mode (with auto-reload)
    npm run dev
+
+   # Production mode
+   npm start
    ```
+
+4. **Access the application:**
+   Open your browser and navigate to `http://localhost:3000`
 
 ### Development Process
 
